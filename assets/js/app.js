@@ -231,6 +231,18 @@
       .replace(/'/g, '&#039;');
   }
 
+  function renderLoadingState() {
+    if (healthSummary) {
+      healthSummary.textContent = 'Loading...';
+    }
+    if (healthGrid) {
+      healthGrid.innerHTML = Array.from({ length: 4 }, () => '<div class="skeleton-card skeleton-health"></div>').join('');
+    }
+    if (linksGrid) {
+      linksGrid.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card skeleton-link"></div>').join('');
+    }
+  }
+
   // 6. Initialization
   async function init() {
     if (window.HomeLabTheme) {
@@ -239,6 +251,7 @@
 
     updateDate();
     setInterval(updateDate, 30000);
+    renderLoadingState();
 
     const user = await window.HomeLabAPI.fetchCurrentUser();
     if (!user) {

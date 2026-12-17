@@ -998,3 +998,82 @@ button:focus-visible {
   gap: 0.65rem;
   margin-top: 0.5rem;
 }
+
+/* API Loaders */
+.api-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 100000;
+  background-color: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.api-progress-bar.active {
+  opacity: 1;
+}
+
+.api-progress-bar.active::after {
+  content: '';
+  display: block;
+  width: 35%;
+  height: 100%;
+  background-color: var(--ifm-color-primary);
+  animation: apiProgressSlide 1s ease-in-out infinite;
+}
+
+@keyframes apiProgressSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(385%);
+  }
+}
+
+.loader-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--ifm-color-primary);
+  border-radius: 50%;
+  vertical-align: -2px;
+  margin-right: 0.4rem;
+  animation: spinLoader 0.7s linear infinite;
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton-card {
+  border: 1px solid var(--border-color);
+  background: linear-gradient(90deg, var(--bg-color) 25%, var(--hover-bg) 50%, var(--bg-color) 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-health {
+  height: 126px;
+}
+
+.skeleton-link {
+  height: 118px;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

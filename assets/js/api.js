@@ -6,6 +6,19 @@ window.HomeLabAPI = (() => {
   'use strict';
 
   const { API_BASE_URL, AUTH_BASE_URL } = window.HomeLabConfig;
+  let activeRequests = 0;
+
+  function setGlobalLoader(active) {
+    let bar = document.getElementById('api-progress-bar');
+    if (!bar) {
+      if (!active) return;
+      bar = document.createElement('div');
+      bar.id = 'api-progress-bar';
+      bar.className = 'api-progress-bar';
+      document.body.appendChild(bar);
+    }
+    bar.classList.toggle('active', active);
+  }
 
   function showToast(message, type = 'info') {
     let toast = document.getElementById('app-toast');
@@ -30,6 +43,9 @@ window.HomeLabAPI = (() => {
       ...(options.headers || {}),
     };
 
+    activeRequests += 1;
+    setGlobalLoader(true);
+
     try {
       const response = await fetch(`${baseUrl}${endpoint}`, {
         ...options,
@@ -47,6 +63,11 @@ window.HomeLabAPI = (() => {
     } catch (err) {
       console.error('API Fetch error:', err);
       return { ok: false, status: 0, error: err };
+    } finally {
+      activeRequests = Math.max(0, activeRequests - 1);
+      if (activeRequests === 0) {
+        setGlobalLoader(false);
+      }
     }
   }
 

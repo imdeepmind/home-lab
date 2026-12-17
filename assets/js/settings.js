@@ -183,6 +183,15 @@
   }
 
   async function refreshData() {
+    const pingListEl = document.getElementById('pingList');
+    const linkListEl = document.getElementById('linkList');
+    if (pingListEl) {
+      pingListEl.innerHTML = '<div class="settings-empty"><span class="loader-spinner"></span> Loading ping URLs...</div>';
+    }
+    if (linkListEl) {
+      linkListEl.innerHTML = '<div class="settings-empty"><span class="loader-spinner"></span> Loading dashboard links...</div>';
+    }
+
     const [pings, links] = await Promise.all([
       api.fetchPingUrls(),
       api.fetchCardLinks(),
@@ -330,11 +339,15 @@
         if (item) openPingModal(item);
       } else if (btn.dataset.action === 'delete-ping') {
         if (!window.confirm('Delete this ping URL?')) return;
+        btn.disabled = true;
+        btn.textContent = 'Deleting...';
         const res = await api.deletePingUrl(id);
         if (res?.ok) {
           api.showToast('Ping URL deleted');
           await refreshData();
         } else {
+          btn.disabled = false;
+          btn.textContent = 'Delete';
           api.showToast(res?.data?.message || 'Failed to delete ping URL', 'error');
         }
       }
@@ -349,11 +362,15 @@
         if (item) openLinkModal(item);
       } else if (btn.dataset.action === 'delete-link') {
         if (!window.confirm('Delete this dashboard link?')) return;
+        btn.disabled = true;
+        btn.textContent = 'Deleting...';
         const res = await api.deleteCardLink(id);
         if (res?.ok) {
           api.showToast('Link deleted');
           await refreshData();
         } else {
+          btn.disabled = false;
+          btn.textContent = 'Delete';
           api.showToast(res?.data?.message || 'Failed to delete link', 'error');
         }
       }
@@ -403,7 +420,12 @@
     });
 
     // Sign Out
-    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+    document.getElementById('logoutBtn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Signing Out...';
+      }
       await api.logout();
       window.location.href = 'login.html';
     });
