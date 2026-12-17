@@ -1,61 +1,29 @@
 # Home Lab & Personal Homepage (`home.imdeepmind.com`)
 
-Static personal homepage, catalog, and dashboard tailored for **Abhishek Chatterjee** ([imdeepmind.com](https://imdeepmind.com)).
+Static personal homepage, live service health monitor, and links dashboard tailored for **Abhishek Chatterjee** ([imdeepmind.com](https://imdeepmind.com)).
 
-Features the signature visual language, dark mode, typography, brand assets, and color palette (`#d9083c` crimson on `#0e1320` midnight slate) of [imdeepmind.com](https://imdeepmind.com).
+Features the minimalist visual language, light & dark modes, typography, and color palette (`#d9083c` crimson on `#ffffff` / `#121212`) of [todo.imdeepmind.com](https://todo.imdeepmind.com).
 
 ---
 
 ## ✨ Features
 
-- **🌐 Personal Startpage & DuckDuckGo Search**:
-  - Embedded DuckDuckGo search bar supporting direct queries, full URLs, and quick bangs (`!yt`, `!gh`, `!w`, `!g`, `!r`, `!npm`).
-  - Current date and greeting indicator.
+- **👋 Welcome & Date Indicator**:
+  - Clean greeting header with current date and time.
 
-- **🔗 Direct Inbox Launchpad**:
-  - Direct multi-account Gmail inbox links:
-    - `abhishek@imdeepmind.com`
-    - `infinityatme@gmail.com`
-    - `abhishekchatterjeejit@gmail.com`
-  - Encrypted Proton Mail inbox:
-    - `abhishek.chatterjee97@protonmail.com`
+- **🩺 Live Service Health (Client-Side, No DB)**:
+  - Polls hosted services directly from the UI every 5 seconds.
+  - Reports live `UP` / `DOWN` status and response latency in milliseconds.
+  - Renders an in-memory 24-bar response time histogram per service starting empty on page load and filling as checks complete.
 
-- **🚀 Hosted Applications & Subdomains**:
-  - `https://imdeepmind.com/` (Main Site & Study Notes)
-  - `https://portfolio.imdeepmind.com/` (Investment Portfolio Tracker)
-  - `https://todo.imdeepmind.com/` (Minimalist TODO App)
-  - `https://ayo.imdeepmind.com/` (ayo Multi-Cloud Encrypted Storage)
-  - `https://rocket.imdeepmind.com/` (Rocket API Platform)
-  - `https://imdeepmind.com/utility-tools/` (Utility Tools)
-  - `https://hocrox.imdeepmind.com/` (Hocrox Deep Learning Pipeline)
-  - `https://gallery.imdeepmind.com/` (Photography Gallery)
+- **🔗 Minimal Links Grid**:
+  - Clean cards showing icon, title, description, and top-right open icon button for hosted apps, inboxes, media, security, and cloud consoles.
 
-- **🎬 Media & Entertainment**:
-  - Jellyfin (`https://jellyfin.home.imdeepmind.com`)
-  - YouTube (`https://www.youtube.com`)
-  - YouTube Music (`https://music.youtube.com`)
+- **🔌 API-Ready Data Layer (`assets/js/api.js`)**:
+  - Exposes `HomeLabAPI.fetchPingUrls()` and `HomeLabAPI.fetchCardLinks()` returning mock data until backed by live API endpoints.
 
-- **🔑 Passwords & Security**:
-  - Proton Pass (`https://pass.proton.me`)
-
-- **☁️ Cloud, Databases & Hosting**:
-  - AWS Console
-  - Google Drive
-  - MongoDB Atlas
-  - Upstash
-  - Vercel
-  - Netlify
-
-- **🐙 Live GitHub Projects Integration**:
-  - Automatically fetches all public, non-archived repositories from your GitHub profile (`imdeepmind`).
-  - Displays stars, language indicators, and direct links to GitHub.
-  - Caches data in `localStorage` for 1 hour to prevent API limits, with a manual refresh button.
-
-- **🎨 Minimal Header & Theme**:
-  - Header with exact `imdeepmind.com` logo and single direct link to `imdeepmind.com`.
-  - Dark mode (`#0e1320`) and Light mode toggle.
-  - Pinned Favorites quick access shelf.
-  - Grid View and List View switchers.
+- **🎨 Floating Theme Toggle**:
+  - Bottom-right floating action button to switch between Light (`#ffffff`) and Dark (`#121212`) modes.
 
 ---
 
