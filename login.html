@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In • Home Lab | home.imdeepmind.com</title>
+  <meta name="description" content="Sign in to your Home Lab dashboard.">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="light-mode">
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">Home Lab</span>
+        <h1 class="auth-title">Sign In</h1>
+        <p class="auth-subtitle">Enter your email and password to access your dashboard.</p>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+      <form id="login-form" class="auth-form">
+        <div class="auth-field">
+          <label for="login-email" class="auth-label">Email</label>
+          <input type="email" id="login-email" class="auth-input" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-label-row">
+            <label for="login-password" class="auth-label">Password</label>
+            <a href="forgot-password.html" class="auth-link auth-link-sm">Forgot password?</a>
+          </div>
+          <input type="password" id="login-password" class="auth-input" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <div>Don't have an account? <a href="register.html" class="auth-link">Create one</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

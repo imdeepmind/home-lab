@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile • Home Lab | home.imdeepmind.com</title>
+  <meta name="description" content="Update your Home Lab user profile.">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="light-mode">
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="settings.html" class="back-link" style="display: inline-block; margin-bottom: 0.75rem;">&larr; Back to Settings</a>
+        <span class="auth-badge">Account</span>
+        <h1 class="auth-title">Edit Profile</h1>
+        <p class="auth-subtitle">Update your display name and avatar URL.</p>
+      </div>
+
+      <div id="profileEditAlert" class="auth-alert" role="alert"></div>
+
+      <form id="editProfileForm" class="auth-form">
+        <div class="auth-field">
+          <label for="profileEmailInput" class="auth-label">Email</label>
+          <input type="email" id="profileEmailInput" class="auth-input" disabled>
+        </div>
+
+        <div class="auth-field">
+          <label for="profileNameInput" class="auth-label">Name</label>
+          <input type="text" id="profileNameInput" class="auth-input" placeholder="Your name" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="profileImageInput" class="auth-label">Avatar Image URL (optional)</label>
+          <input type="url" id="profileImageInput" class="auth-input" placeholder="https://example.com/avatar.png">
+        </div>
+
+        <button type="submit" id="saveProfileBtn" class="auth-submit-btn">Save Changes</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/profile-pages.js"></script>
+</body>
+</html>

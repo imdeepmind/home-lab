@@ -11,42 +11,14 @@
   const MAX_HISTORY = 24;
 
   // State
-  let isDarkMode = localStorage.getItem('theme') === 'dark';
   let healthStates = [];
 
   // DOM Elements
-  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const heroUserName = document.getElementById('heroUserName');
   const currentDateEl = document.getElementById('currentDate');
   const healthGrid = document.getElementById('healthGrid');
   const healthSummary = document.getElementById('healthSummary');
   const linksGrid = document.getElementById('linksGrid');
-
-  // 1. Theme Management (aligned with todo)
-  function updateTheme() {
-    const sun = themeToggleBtn ? themeToggleBtn.querySelector('.sun-icon') : null;
-    const moon = themeToggleBtn ? themeToggleBtn.querySelector('.moon-icon') : null;
-
-    if (isDarkMode) {
-      document.body.classList.add('dark-mode');
-      document.body.classList.remove('light-mode');
-      if (sun) sun.style.display = 'none';
-      if (moon) moon.style.display = 'block';
-      if (themeToggleBtn) themeToggleBtn.setAttribute('title', 'Switch to Light Mode');
-    } else {
-      document.body.classList.add('light-mode');
-      document.body.classList.remove('dark-mode');
-      if (sun) sun.style.display = 'block';
-      if (moon) moon.style.display = 'none';
-      if (themeToggleBtn) themeToggleBtn.setAttribute('title', 'Switch to Dark Mode');
-    }
-
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-  }
-
-  function toggleTheme() {
-    isDarkMode = !isDarkMode;
-    updateTheme();
-  }
 
   // 2. Date Update
   function updateDate() {
@@ -94,6 +66,15 @@
 
   function renderHealthCardShells() {
     if (!healthGrid) return;
+    if (healthStates.length === 0) {
+      healthGrid.innerHTML = `
+        <div class="empty-state-card">
+          <p>No ping URLs configured yet.</p>
+          <a href="settings.html" class="auth-link">Add ping URLs in Settings &rarr;</a>
+        </div>
+      `;
+      return;
+    }
     healthGrid.innerHTML = healthStates.map(s => `
       <div class="health-card" data-health-id="${escapeHtml(s.id)}">
         <div class="health-card-top">
@@ -116,7 +97,7 @@
 
   function updateHealthCardUI(state) {
     if (!healthGrid) return;
-    const card = healthGrid.querySelector(`[data-health-id="${CSS.escape(state.id)}"]`);
+    const card = healthGrid.querySelector(`[data-health-id="${CSS.escape(String(state.id))}"]`);
     if (!card) return;
 
     const statusEl = card.querySelector('[data-role="status"]');
@@ -208,6 +189,15 @@
   // 4. Minimal Links Rendering
   function renderLinks(links) {
     if (!linksGrid) return;
+    if (links.length === 0) {
+      linksGrid.innerHTML = `
+        <div class="empty-state-card">
+          <p>No dashboard links configured yet.</p>
+          <a href="settings.html" class="auth-link">Add links in Settings &rarr;</a>
+        </div>
+      `;
+      return;
+    }
     linksGrid.innerHTML = links.map(s => `
       <div class="link-card">
         <div class="link-card-top">
@@ -243,13 +233,22 @@
 
   // 6. Initialization
   async function init() {
-    updateTheme();
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', toggleTheme);
+    if (window.HomeLabTheme) {
+      window.HomeLabTheme.initTheme();
     }
 
     updateDate();
     setInterval(updateDate, 30000);
+
+    const user = await window.HomeLabAPI.fetchCurrentUser();
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    if (heroUserName) {
+      heroUserName.textContent = user.name || 'User';
+    }
 
     try {
       const [pingUrls, cardLinks] = await Promise.all([

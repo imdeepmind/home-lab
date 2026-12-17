@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account • Home Lab | home.imdeepmind.com</title>
+  <meta name="description" content="Create a Home Lab account.">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="light-mode">
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">Home Lab</span>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Register a new account for your personal dashboard.</p>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+      <form id="register-form" class="auth-form">
+        <div class="auth-field">
+          <label for="register-name" class="auth-label">Name</label>
+          <input type="text" id="register-name" class="auth-input" placeholder="Abhishek Chatterjee" autocomplete="name" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="register-email" class="auth-label">Email</label>
+          <input type="email" id="register-email" class="auth-input" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="register-password" class="auth-label">Password</label>
+          <input type="password" id="register-password" class="auth-input" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="register-confirm-password" class="auth-label">Confirm Password</label>
+          <input type="password" id="register-confirm-password" class="auth-input" placeholder="••••••••" autocomplete="new-password" minlength="8" required>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <div>Already have an account? <a href="login.html" class="auth-link">Sign in</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,253 +1,181 @@
 /**
- * Home Lab API Client
- * Exposes data-fetching functions for ping URLs and card links.
- * Currently backed by mock data; replace with real API endpoints later.
+ * Home Lab API Client & Session Service
+ * Backed by imdeepmind-backend Better Auth and SSP-scoped model endpoints.
  */
-
 window.HomeLabAPI = (() => {
   'use strict';
 
-  const MOCK_PING_URLS = [
-    {
-      id: 'health-imdeepmind',
-      name: 'imdeepmind.com',
-      url: 'https://imdeepmind.com/'
-    },
-    {
-      id: 'health-portfolio',
-      name: 'Portfolio',
-      url: 'https://portfolio.imdeepmind.com/'
-    },
-    {
-      id: 'health-todo',
-      name: 'Todo App',
-      url: 'https://todo.imdeepmind.com/'
-    },
-    {
-      id: 'health-ayo',
-      name: 'ayo Storage',
-      url: 'https://ayo.imdeepmind.com/'
-    },
-    {
-      id: 'health-rocket',
-      name: 'Rocket Platform',
-      url: 'https://rocket.imdeepmind.com/'
-    },
-    {
-      id: 'health-hocrox',
-      name: 'Hocrox',
-      url: 'https://hocrox.imdeepmind.com/'
-    },
-    {
-      id: 'health-gallery',
-      name: 'Photo Gallery',
-      url: 'https://gallery.imdeepmind.com/'
-    },
-    {
-      id: 'health-jellyfin',
-      name: 'Jellyfin',
-      url: 'http://watch.imdeepmind.com:8096/'
+  const { API_BASE_URL, AUTH_BASE_URL } = window.HomeLabConfig;
+
+  function showToast(message, type = 'info') {
+    let toast = document.getElementById('app-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'app-toast';
+      toast.className = 'app-toast';
+      document.body.appendChild(toast);
     }
-  ];
+    toast.textContent = message;
+    toast.className = `app-toast visible ${type === 'error' ? 'error' : 'info'}`;
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+      toast.classList.remove('visible');
+    }, 3000);
+  }
 
-  const MOCK_CARD_LINKS = [
-    // --- Hosted Apps ---
-    {
-      id: 'app-imdeepmind',
-      name: 'imdeepmind.com',
-      url: 'https://imdeepmind.com/',
-      description: 'Personal study notes, engineering blog, and portfolio by Abhishek Chatterjee.',
-      iconBg: '#d9083c',
-      iconText: 'IM'
-    },
-    {
-      id: 'app-portfolio',
-      name: 'Portfolio',
-      url: 'https://portfolio.imdeepmind.com/',
-      description: 'Personal investment portfolio tracker and analytics web application.',
-      iconBg: '#0284c7',
-      iconText: 'PF'
-    },
-    {
-      id: 'app-todo',
-      name: 'Todo App',
-      url: 'https://todo.imdeepmind.com/',
-      description: 'Minimalist TODO application with sleek design, micro-animations, and shortcuts.',
-      iconBg: '#10b981',
-      iconText: 'TD'
-    },
-    {
-      id: 'app-ayo',
-      name: 'ayo Storage',
-      url: 'https://ayo.imdeepmind.com/',
-      description: 'Self-hosted, end-to-end encrypted, multi-cloud storage platform by Abhishek.',
-      iconBg: '#d9083c',
-      iconText: 'AY'
-    },
-    {
-      id: 'app-rocket',
-      name: 'Rocket Platform',
-      url: 'https://rocket.imdeepmind.com/',
-      description: 'Configuration-driven open-source platform for rapidly building backend APIs.',
-      iconBg: '#8b5cf6',
-      iconText: '🚀'
-    },
-    {
-      id: 'app-utility-tools',
-      name: 'Utility Tools',
-      url: 'https://imdeepmind.com/utility-tools/',
-      description: 'Curated developer tool collection: encoders, formatters, hashes, and generators.',
-      iconBg: '#06b6d4',
-      iconText: 'UT'
-    },
-    {
-      id: 'app-hocrox',
-      name: 'Hocrox',
-      url: 'https://hocrox.imdeepmind.com/',
-      description: 'High performance data preprocessing & augmentation pipeline for deep learning.',
-      iconBg: '#f59e0b',
-      iconText: 'HX'
-    },
-    {
-      id: 'app-gallery',
-      name: 'Photo Gallery',
-      url: 'https://gallery.imdeepmind.com/',
-      description: 'Landscape, travel, and nature photography gallery from road trips and hikes.',
-      iconBg: '#ec4899',
-      iconText: 'GL'
-    },
+  async function apiFetch(endpoint, options = {}) {
+    const baseUrl = endpoint.startsWith('/auth') ? AUTH_BASE_URL : API_BASE_URL;
+    const headers = {
+      ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {}),
+    };
 
-    // --- Inboxes & Email ---
-    {
-      id: 'email-imdeepmind',
-      name: 'abhishek@imdeepmind.com',
-      url: 'https://mail.google.com/mail/u/?authuser=abhishek@imdeepmind.com',
-      description: 'Primary custom domain email inbox on Google Workspace.',
-      iconBg: '#d9083c',
-      iconText: '@'
-    },
-    {
-      id: 'email-gmail-infinity',
-      name: 'infinityatme@gmail.com',
-      url: 'https://mail.google.com/mail/u/?authuser=infinityatme@gmail.com',
-      description: 'Personal Gmail inbox (infinityatme).',
-      iconBg: '#ea4335',
-      iconText: 'GM'
-    },
-    {
-      id: 'email-gmail-jit',
-      name: 'abhishekchatterjeejit@gmail.com',
-      url: 'https://mail.google.com/mail/u/?authuser=abhishekchatterjeejit@gmail.com',
-      description: 'Personal & academic Gmail inbox (abhishekchatterjeejit).',
-      iconBg: '#ea4335',
-      iconText: 'GM'
-    },
-    {
-      id: 'email-proton',
-      name: 'abhishek.chatterjee97@protonmail.com',
-      url: 'https://mail.proton.me/u/0/inbox',
-      description: 'End-to-end encrypted privacy mailbox on Proton Mail.',
-      iconBg: '#6d4aff',
-      iconText: 'PM'
-    },
+    try {
+      const response = await fetch(`${baseUrl}${endpoint}`, {
+        ...options,
+        credentials: 'include',
+        headers,
+      });
 
-    // --- Media ---
-    {
-      id: 'media-jellyfin',
-      name: 'Jellyfin',
-      url: 'http://watch.imdeepmind.com:8096/',
-      description: 'Self-hosted media system for streaming personal movies, shows, and audio.',
-      iconBg: '#7c3aed',
-      iconText: 'JF'
-    },
-    {
-      id: 'media-youtube',
-      name: 'YouTube',
-      url: 'https://www.youtube.com',
-      description: 'Video sharing platform, tutorials, tech channels, and subscriptions.',
-      iconBg: '#ff0000',
-      iconText: 'YT'
-    },
-    {
-      id: 'media-ytmusic',
-      name: 'YouTube Music',
-      url: 'https://music.youtube.com',
-      description: 'Music streaming, playlists, favorites, and albums.',
-      iconBg: '#dc2626',
-      iconText: 'YM'
-    },
+      if (response.status === 401 && !options.public) {
+        window.location.href = 'login.html';
+        return null;
+      }
 
-    // --- Security & Passwords ---
-    {
-      id: 'sec-protonpass',
-      name: 'Proton Pass',
-      url: 'https://pass.proton.me',
-      description: 'Encrypted password manager, credit cards, passkeys, and identity vault.',
-      iconBg: '#6d4aff',
-      iconText: 'PP'
-    },
-
-    // --- Cloud & Databases ---
-    {
-      id: 'cloud-aws',
-      name: 'AWS Console',
-      url: 'https://console.aws.amazon.com/',
-      description: 'Amazon Web Services cloud console: EC2, S3, Route53, and IAM.',
-      iconBg: '#ff9900',
-      iconText: 'AWS'
-    },
-    {
-      id: 'cloud-gdrive',
-      name: 'Google Drive',
-      url: 'https://drive.google.com/',
-      description: 'Cloud document storage, spreadsheets, shared folders, and backups.',
-      iconBg: '#34a853',
-      iconText: 'GD'
-    },
-    {
-      id: 'cloud-mongodb',
-      name: 'MongoDB Atlas',
-      url: 'https://cloud.mongodb.com/',
-      description: 'Fully managed multi-cloud document database clusters and metrics.',
-      iconBg: '#00ed64',
-      iconText: 'MG'
-    },
-    {
-      id: 'cloud-upstash',
-      name: 'Upstash',
-      url: 'https://console.upstash.com/',
-      description: 'Serverless Redis, Kafka, and Vector databases with per-request pricing.',
-      iconBg: '#00e9a3',
-      iconText: 'UP'
-    },
-    {
-      id: 'cloud-vercel',
-      name: 'Vercel',
-      url: 'https://vercel.com/dashboard',
-      description: 'Frontend cloud platform, Next.js deployments, preview URLs, and analytics.',
-      iconBg: '#171717',
-      iconText: '▲'
-    },
-    {
-      id: 'cloud-netlify',
-      name: 'Netlify',
-      url: 'https://app.netlify.com/',
-      description: 'Serverless web hosting, continuous deployment, DNS, and edge functions.',
-      iconBg: '#00c7b7',
-      iconText: 'NT'
+      const data = await response.json().catch(() => null);
+      return { ok: response.ok, status: response.status, data };
+    } catch (err) {
+      console.error('API Fetch error:', err);
+      return { ok: false, status: 0, error: err };
     }
-  ];
+  }
+
+  // --- Auth & User Account ---
+
+  async function fetchCurrentUser(options = {}) {
+    const res = await apiFetch('/auth/me', options);
+    return res?.ok ? res.data?.data?.user ?? null : null;
+  }
+
+  async function updateProfile(payload) {
+    return apiFetch('/auth/me', {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function changePassword(currentPassword, newPassword) {
+    return apiFetch('/auth/password/change', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+  }
+
+  async function deleteAccount(password) {
+    return apiFetch('/auth/me', {
+      method: 'DELETE',
+      body: JSON.stringify(password ? { password } : {}),
+    });
+  }
+
+  async function logout() {
+    return apiFetch('/auth/logout', {
+      method: 'POST',
+    });
+  }
+
+  // --- Ping URLs ---
+
+  async function fetchAllPaginated(path) {
+    const items = [];
+    let page = 1;
+    let totalPages = 1;
+    while (page <= totalPages) {
+      const sep = path.includes('?') ? '&' : '?';
+      const res = await apiFetch(`${path}${sep}limit=100&page=${page}`);
+      if (!res?.ok || !res.data?.data) break;
+      const pageItems = res.data.data.data || [];
+      items.push(...pageItems);
+      totalPages = res.data.data.pagination?.totalPages || 1;
+      page++;
+    }
+    return items;
+  }
 
   async function fetchPingUrls() {
-    return MOCK_PING_URLS.map(item => ({ ...item }));
+    return fetchAllPaginated('/home_lab_ping_urls/?orderBy=sort_order&orderDir=asc');
+  }
+
+  async function createPingUrl(payload) {
+    return apiFetch('/home_lab_ping_urls/', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function updatePingUrl(id, payload) {
+    return apiFetch(`/home_lab_ping_urls/id/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function deletePingUrl(id) {
+    return apiFetch(`/home_lab_ping_urls/id/${id}`, {
+      method: 'DELETE',
+    });
+  }
+
+  // --- Card Links ---
+
+  function normalizeCardLink(item) {
+    return {
+      ...item,
+      iconBg: item.icon_bg || item.iconBg || '#d9083c',
+      iconText: item.icon_text || item.iconText || '',
+    };
   }
 
   async function fetchCardLinks() {
-    return MOCK_CARD_LINKS.map(item => ({ ...item }));
+    const rows = await fetchAllPaginated('/home_lab_card_links/?orderBy=sort_order&orderDir=asc');
+    return rows.map(normalizeCardLink);
+  }
+
+  async function createCardLink(payload) {
+    return apiFetch('/home_lab_card_links/', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function updateCardLink(id, payload) {
+    return apiFetch(`/home_lab_card_links/id/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function deleteCardLink(id) {
+    return apiFetch(`/home_lab_card_links/id/${id}`, {
+      method: 'DELETE',
+    });
   }
 
   return {
+    showToast,
+    apiFetch,
+    fetchCurrentUser,
+    updateProfile,
+    changePassword,
+    deleteAccount,
+    logout,
     fetchPingUrls,
-    fetchCardLinks
+    createPingUrl,
+    updatePingUrl,
+    deletePingUrl,
+    fetchCardLinks,
+    createCardLink,
+    updateCardLink,
+    deleteCardLink,
   };
 })();

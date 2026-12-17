@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email • Home Lab | home.imdeepmind.com</title>
+  <meta name="description" content="Verify your email address for Home Lab.">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="light-mode">
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">Verification</span>
+        <h1 class="auth-title">Verify Email</h1>
+        <p class="auth-subtitle">Enter the verification code sent to <strong id="otp-target-email">your email</strong>.</p>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+      <form id="otp-form" class="auth-form">
+        <div class="auth-field">
+          <label for="otp-input" class="auth-label">Verification Code (OTP)</label>
+          <input type="text" id="otp-input" class="auth-input" placeholder="123456" autocomplete="one-time-code" required>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Verify &amp; Continue</button>
+      </form>
+
+      <div class="auth-footer">
+        <div>Didn't receive a code? <button type="button" id="resend-otp-btn" class="auth-link auth-link-btn">Resend code</button></div>
+        <div style="margin-top: 0.5rem;"><a href="login.html" class="auth-link">Back to Sign In</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
